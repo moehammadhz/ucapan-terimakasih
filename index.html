@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Fatimah 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff7eb3;
+            --secondary: #ff758c;
+            --background: #ffe3ec;
+            --text: #5c3a46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--background);
+            background-image: radial-gradient(circle at center, #fff0f5 0%, #ffe3ec 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--primary);
+            animation: floatUp 4s ease-in forwards;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            max-width: 90%;
+            width: 400px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(0.9);
+            opacity: 0;
+            animation: popIn 1s forwards 0.5s;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(255, 117, 140, 0.2);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
+            border: 4px solid white;
+            animation: pulse 2s infinite;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(255, 117, 140, 0.6);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(255, 117, 140, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 117, 140, 0);
+            }
+        }
+
+        .message-box {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-family: 'Fredoka', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 5px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.5);
+            opacity: 0;
+            border-radius: 100%;
+            transform: scale(1, 1) translate(-50%);
+            transform-origin: 50% 50%;
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(0, 0);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(20, 20);
+                opacity: 0;
+            }
+        }
+
+        .btn.clicked::after {
+            animation: ripple 0.6s ease-out;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            font-family: 'Fredoka', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            animation: popIn 0.5s forwards;
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-wa:active {
+            transform: translateY(1px);
+        }
+
+        .btn-wa.show {
+            display: inline-flex;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            z-index: 5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainCard">
+        <div class="avatar"><img src="https://i.ibb.co/Jjsy7rfZ/Whats-App-Image-2026-06-13-at-00-49-53.jpg"
+                alt="Fatimah"></div>
+        <h1>Hai, Fatimah!</h1>
+        <div class="message-box">
+            <p id="typewriter"></p>
+        </div>
+        <button class="btn" id="magicBtn" onclick="triggerMagic(this)">Klik Aku Dong! ✨</button>
+        <a class="btn-wa" id="waBtn" href="https://wa.me/6285724844983?text=Makasih%20ya%20Jaki" target="_blank">Balas
+            💬</a>
+    </div>
+
+    <script>
+        const messages = [
+            "Ada sesuatu yang pengen aku sampein nih...",
+            "Kamu itu lucu banget tauuu! 😊",
+            "Makasih ya udah selalu ada...",
+            "Semoga hari-harimu seindah senyummu! 🌸",
+            "I love you, Fatimah! 💖"
+        ];
+
+        let messageIndex = 0;
+        const typewriterEl = document.getElementById('typewriter');
+        const magicBtn = document.getElementById('magicBtn');
+        let isTyping = false;
+
+        // Auto spawn hearts in background
+        setInterval(createHeart, 800);
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = ['💖', '💕', '💗', '💓', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // 3-6s
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function typeWriter(text, i, cb) {
+            if (i < text.length) {
+                typewriterEl.innerHTML = text.substring(0, i + 1) + '<span style="border-right: 2px solid var(--primary); animation: blink 0.7s infinite;">&nbsp;</span>';
+                setTimeout(() => typeWriter(text, i + 1, cb), 50);
+            } else {
+                typewriterEl.innerHTML = text; // remove cursor
+                isTyping = false;
+                if (cb) cb();
+            }
+        }
+
+        function triggerMagic(btn) {
+            if (isTyping) return;
+
+            // Button ripple effect
+            btn.classList.remove('clicked');
+            void btn.offsetWidth; // trigger reflow
+            btn.classList.add('clicked');
+
+            // Burst of hearts
+            for (let i = 0; i < 15; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+
+            isTyping = true;
+            typewriterEl.style.opacity = 0;
+
+            setTimeout(() => {
+                typewriterEl.style.opacity = 1;
+                typeWriter(messages[messageIndex], 0, () => {
+                    messageIndex++;
+                    if (messageIndex >= messages.length) {
+                        magicBtn.style.display = 'none';
+                        document.getElementById('waBtn').classList.add('show');
+                        messageIndex = 0; // Reset
+                        createConfetti();
+                    } else {
+                        magicBtn.innerText = "Lanjut 👉";
+                    }
+                });
+            }, 300);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff7eb3', '#ff758c', '#ffd1dc', '#ffffff', '#ffb6c1'];
+            for (let i = 0; i < 50; i++) {
+                const conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = -10 + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                conf.style.animationDelay = (Math.random() * 1) + 's';
+
+                // Random shapes
+                if (Math.random() > 0.5) conf.style.borderRadius = '50%';
+
+                document.body.appendChild(conf);
+
+                setTimeout(() => conf.remove(), 4000);
+            }
+        }
+
+        // Add blink animation dynamically
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes blink {
+                0%, 100% { opacity: 1; }
+                50% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initial typing
+        setTimeout(() => {
+            isTyping = true;
+            typeWriter("Haiii sayang! Coba tebak ini apa? hihi", 0);
+        }, 1500);
+
+    </script>
+</body>
+
+</html>
